@@ -30,17 +30,35 @@ button:active{transform:scale(.95)}
 dl{display:grid;grid-template-columns:1fr auto;gap:12px}dt{color:var(--mu)}dd{text-align:right;font-weight:600}
 input{width:100%;padding:12px;border-radius:16px;border:1px solid var(--e);background:var(--g);margin:8px 0}
 p{font-size:13px;color:var(--mu);margin-top:8px}[hidden]{display:none!important}
+:root{--c0:#d9534f;--c1:#2f8f5b;--c15:#c46a10;--c2:#7a52c7}
+.c0,.grid .c0{background:var(--c0);color:#fff}.c1,.grid .c1{background:var(--c1);color:#fff}.c15,.grid .c15{background:var(--c15);color:#fff}.c2,.grid .c2{background:var(--c2);color:#fff}
+body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+nav{position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:412px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:8px;border-radius:99px;background:var(--bg);box-shadow:inset 0 1px 1px var(--e),0 6px 20px var(--s)}
+.sel button{padding:16px 0;font-weight:700}.sel .on{outline:3px solid var(--tx);outline-offset:2px}
+h2{font-size:15px;margin-bottom:10px}
+.bar{height:14px;border-radius:9px;background:var(--g);box-shadow:inset 0 1px 3px var(--s);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--c1)}
+.graf{display:flex;align-items:flex-end;gap:2px;height:120px}.graf>div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:11px}.graf i{display:block;width:100%;border-radius:5px;min-height:2px}
+.leg{display:flex;justify-content:space-between;font-size:12px;margin-top:10px}.leg span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;background:var(--k)}
+select{width:100%;padding:12px;border-radius:16px;background:var(--bg);color:var(--tx);margin:8px 0;font:inherit}
 </style></head><body>
 <div class="row"><button id="tema" aria-label="Tema değiştir"><i></i><span></span></button><button class="ic" id="disli" aria-label="Ayarlar">⚙️</button></div>
 <div class="card" id="ayar" hidden>
 <label>Günlük yevmiye (TL)<input id="ucret" type="number" inputmode="decimal" min="0"></label>
-<button id="kaydet">Yevmiyeyi kaydet</button>
+<label>Aylık hedef (yevmiye sayısı)<input id="hedef" type="number" inputmode="decimal" min="0"></label>
+<label>Haftalık izin<select id="izin"><option value="0">Pazar</option><option value="06">Cumartesi ve Pazar</option><option value="x">İzin yok</option></select></label>
+<button id="kaydet">Ayarları kaydet</button>
 <p>Yeni ücret bu aya ve sonrasına uygulanır, eski aylar değişmez.</p>
 <div class="tabs"><button id="yedek">Yedek indir</button><button id="yukle">Yedek yükle</button></div><input type="file" id="dosya" accept=".json" hidden>
 </div>
-<button id="para"></button>
-<div class="row card"><button class="ic" id="geri" aria-label="Önceki ay">‹</button><strong id="ay"></strong><button class="ic" id="ileri" aria-label="Sonraki ay">›</button></div>
-<div class="tabs"><button id="t0">Defter</button><button id="t1">Rapor</button></div>
-<div class="card" id="defter"><div class="grid" id="takvim"></div><p id="gun"></p><div class="sel" id="sec"></div></div>
-<div class="card" id="rapor" hidden><dl id="ist"></dl></div>
+<main id="p0">
+<div class="card"><div class="tabs" style="margin:0"><button id="bugun">Bugün</button><button id="dun">Dün</button></div><p id="gun0"></p><div class="sel" id="sec0"></div></div>
+<div class="card row"><span>Kalan iş günü</span><strong id="kalan" style="font-size:30px"></strong></div>
+<div class="card" id="hdf"></div>
+<button id="para"></button></main>
+<div class="row card" id="aybar"><button class="ic" id="geri" aria-label="Önceki ay">‹</button><strong id="ay"></strong><button class="ic" id="ileri" aria-label="Sonraki ay">›</button></div>
+<main id="p1"><div class="card"><div class="grid" id="takvim"></div><div class="leg"><span style="--k:var(--c0)">Yok</span><span style="--k:var(--c1)">Tam</span><span style="--k:var(--c15)">1,5 mesai</span><span style="--k:var(--c2)">2 mesai</span></div><p id="gun"></p><div class="sel" id="sec"></div></div></main>
+<main id="p2"><div class="card"><dl id="ist"></dl></div>
+<div class="card"><h2>Gün gün</h2><div class="graf" id="g1"></div><div class="leg"><span style="--k:var(--c0)">Yok</span><span style="--k:var(--c1)">Tam</span><span style="--k:var(--c15)">1,5 mesai</span><span style="--k:var(--c2)">2 mesai</span></div></div>
+<div class="card"><h2>Son 6 ay (yevmiye)</h2><div class="graf" id="g2" style="gap:10px"></div></div></main>
+<nav><button id="t0">Ana ekran</button><button id="t1">Takvim</button><button id="t2">Rapor</button></nav>
 <script src="app.js"></script></body></html>
